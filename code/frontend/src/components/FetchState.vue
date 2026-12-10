@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { session } from '../session';
 import AppIcon from './AppIcon.vue';
 const props=defineProps({
   state:{type:String,default:'loading'},title:{type:String,required:true},description:String,
@@ -18,7 +19,7 @@ const icon=computed(()=>props.icon||(loading.value?'refresh':props.state==='erro
       <div class="fetch-state-copy"><h3>{{ title }}</h3><p v-if="description">{{ description }}</p>
         <div v-if="loading" class="fetch-skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
         <p v-if="error?.retryAfter" class="fetch-state-note">Tunggu {{ error.retryAfter }} detik sebelum mencoba kembali.</p>
-        <small v-if="error?.requestId">ID bantuan: {{ error.requestId }}</small>
+        <small v-if="session.user?.role === 'ADMIN' && error?.requestId">ID bantuan: {{ error.requestId }}</small>
       </div>
       <span v-if="loading" class="fetch-state-waiting">Menunggu respons</span>
       <button v-else-if="state==='error'" :disabled="disabled" @click="$emit('retry')"><AppIcon name="refresh" :size="15" />{{ retryLabel }}</button>

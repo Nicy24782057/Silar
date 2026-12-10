@@ -1,3 +1,5 @@
+import { labels } from './domain.js';
+
 export const hasPermission = (user, permission) => Boolean(user && user.effective_permissions?.includes(permission));
 export const isStaff = user => ['OPERATOR', 'ADMIN'].includes(user?.role);
 export const ADMIN_REPORTS_PATH = '/workspace/monitoring';
@@ -27,7 +29,7 @@ export const categoryOptions = [
 ];
 export const workspaceLabel = value => ({PENDING:'Menunggu',DONE:'Selesai',CANCELLED:'Dibatalkan',PREPARE:'Siapkan publikasi',
   PENDING_APPROVAL:'Persiapan publikasi',NOT_DECIDED:'Belum diputuskan',INTERNAL:'Internal',PUBLISHED:'Terbit',
-  DRAFT:'Draf',APPROVED:'Disetujui',VALID:'Valid',INVALID:'Tidak valid',INCONCLUSIVE:'Belum dapat dipastikan',
+  DRAFT:'Draf',APPROVED:'Disetujui',VALID:'Valid',INVALID:'Tidak valid',INCONCLUSIVE:labels.INCONCLUSIVE,
   NOT_REVIEWED:'Belum direview',ASSIGNED:'Ditugaskan',SUBMITTED:'Belum ditugaskan',IN_REVIEW:'Dalam review',
   FOLLOW_UP:'Tindak lanjut',CLOSED:'Ditutup',SELF_CLAIM:'Klaim mandiri',ADMIN_ASSIGNMENT:'Penugasan Admin',
   ADMIN_REASSIGNMENT:'Pengalihan Admin'}[value] || value || 'Belum tersedia');
@@ -42,7 +44,8 @@ export const eventLabels = {
   OTP_DELIVERY_FAILED:'Pengiriman petunjuk gagal',REPORT_SUBMITTED:'Laporan resmi dikirim',REPORT_ASSIGNED:'Laporan ditugaskan',
   REPORT_CLAIMED:'Laporan diklaim',REPORT_REASSIGNED:'Penanggung jawab dialihkan',REVIEW_RECORDED:'Review dicatat',
   FOLLOW_UP_UPDATED:'Tindak lanjut diperbarui',PUBLICATION_DIRECTION_RECORDED:'Arah publikasi dicatat',REPORT_CLOSED:'Laporan ditutup',
-  ACCOUNT_ACCOUNT_ACTIVATION:'Akun Operator diaktifkan',ACCOUNT_PROFILE_UPDATED:'Profil diperbarui',ACCOUNT_LOGIN:'Akun masuk'
+  ACCOUNT_ACCOUNT_ACTIVATION:'Akun Operator diaktifkan',ACCOUNT_PROFILE_UPDATED:'Profil diperbarui',
+  ACCOUNT_LOGIN:'Akun masuk',ACCOUNT_LOGOUT:'Akun keluar',ACCOUNT_REFRESH:'Sesi diperbarui'
 };
 export function workspaceNavigation(user) {
   const rows = [{label:'Dashboard',to:'/workspace',icon:'dashboard'}];
